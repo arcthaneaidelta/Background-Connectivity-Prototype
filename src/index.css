@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #F5F5F2;
+  --color-bg-secondary: #ECEDE8;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #202521;
+  --color-text-secondary: #737A75;
+  --color-text-muted: #9A9F99;
+  --color-border-subtle: #E2E5DF;
+  --color-dark-surface: #222925;
+  --color-muted-green: #7E9886;
+  --color-amber-signal: #D9A44F;
+  --color-success: #6E987B;
+  --color-warning: #C89B55;
+  --color-error: #BD7470;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F5F5F2;
+    color: #202521;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@keyframes pulse-amber {
+  0%, 100% {
+    opacity: 0.7;
+    box-shadow: 0 0 8px rgba(217, 164, 79, 0.35);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(217, 164, 79, 0.75);
+  }
+}
+
+@keyframes vibrate-device {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+  40% { transform: translate(2px, -1px) rotate(0.5deg); }
+  60% { transform: translate(-2px, -1px) rotate(-0.4deg); }
+  80% { transform: translate(2px, 1px) rotate(0.4deg); }
+}
+
+.animate-vibrate {
+  animation: vibrate-device 0.14s linear infinite;
+}
+
+.animate-amber-glow {
+  animation: pulse-amber 2.4s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D0D4CD;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9A9F99;
+}
